@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="da">
+
+<!-- Forbudt at stjælpe. Oprindeligt kodet af mig, Rehman, til mit webbureau rankthis.dk/google-ads-beregner/ -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Ads beregner → Se om Google Ads kan betale sig</title>
+    <meta name="description"
+          content="Se om det er profitabelt for dig at bruge penge på Google Ads. Gratis & Uden tilmelding."/>
+    <link rel="canonical" href="https://rankthis.dk/google-ads-beregner/"/>
+
+    <!-- Apple web app -->
+    <meta name="apple-mobile-web-app-title" content="RankThis">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+
+
+    <!-- OG TAGS-->
+    <!-- Facebook Meta Tags -->
+    <meta property="og:url" content="https://rankthis.dk/google-ads-beregner/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Google Ads beregner → Se om Google Ads kan betale sig">
+    <meta property="og:description"
+          content="Se om det er profitabelt for dig at bruge penge på Google Ads. Gratis & Uden tilmelding.">
+    <meta property="og:image" content="/static/images/og_image.png">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:domain" content="rankthis.dk">
+    <meta property="twitter:url" content="https://rankthis.dk/google-ads-beregner/">
+    <meta name="twitter:title" content="Google Ads beregner → Se om Google Ads kan betale sig">
+    <meta name="twitter:description"
+          content="Se om det er profitabelt for dig at bruge penge på Google Ads. Gratis & Uden tilmelding.">
+    <meta name="twitter:image" content="/static/images/og_image.png">
+
+
+    <style>
+        @font-face {
+  font-family: 'Lexend Deca';
+  src: url("/static/fonts/lexend-deca/LexendDeca-VariableFont_wght.ttf") format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+        body {
+            font-family: "Lexend Deca", sans-serif;
+            color: #1a1a1a;
+            background-color: white;
+            scroll-behavior: smooth;
+        }
+
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .navbar .nav-link{
+        color:black;
+
+        }
+
+
+.navbar .nav-link {
+    color: #1a1a1a;
+    font-weight: 400;
+    position: relative;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #2563eb !important;
+    transform: translateY(-1px);
+}
+
+.navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background-color: #2563eb;
+    transition: width 0.3s ease;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    width: 100%;
+}
+
+
+.navbar .btn-success {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);  /* Brand gradient */
+    border: none;
+    color: #fff !important;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-success:hover {
+    background: linear-gradient(90deg, #1d4ed8, #2563eb);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color:#2563EB;
+
+            display: flex;
+justify-content: center;
+align-items: center;
+        }
+
+        .navbar-brand:hover{
+            text-decoration-line: none;
+            color:#2563EB;
+        }
+
+        .navbar-brand img{
+            margin-right:7px;
+        }
+
+        .nav-item{
+            padding:0px 12px 0px;
+            font-weight: bold;
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .navbar .btn-success {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  border: none;
+  color: white !important;
+  transition: all 0.3s ease;
+}
+
+.navbar .btn-success:hover {
+  background: linear-gradient(90deg, #1e40af, #2563eb);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+
+
+.form-control:focus {
+  outline: none;
+  border-color: #2563eb; /* subtle modern blue */
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.15); /* light focus ring */
+}
+
+
+        
+html, body{
+overflow-x: hidden;
+  scroll-behavior: smooth; /* nice scroll animation */
+}
+
+
+
+.brResponsive{
+display:none;
+}
+
+h1{
+font-size:15px;
+text-align:center;
+}
+
+.calculator{
+padding:70px 100px 0px 100px;
+}
+
+.calculator input{
+font-size:25px;
+}
+
+.calculator h2{
+margin-bottom:40px;
+text-align:center;
+}
+
+.info-link {
+  text-decoration: underline dotted #adb5bd;
+  color: inherit;
+  cursor: pointer;
+}
+
+.info-link:hover {
+  color: #0d6efd;
+  text-decoration: underline solid #0d6efd;
+
+}
+
+
+#find-cpc {
+  scroll-margin-top: 80px;
+}
+
+.info-tooltip {
+  text-decoration: underline dotted #adb5bd;
+  cursor: help;
+}
+
+.info-tooltip:hover {
+  text-decoration: underline solid #0d6efd;
+  color: #0d6efd;
+}
+
+
+
+#result{
+margin-top:40px;
+}
+
+.we-use-it-text{
+padding:40px;
+}
+
+.faq-section{
+margin-bottom:100px;
+}
+
+.faq-section .btn-primary{
+margin-top:15px;
+}
+
+
+
+
+
+        .base-cta-section{
+        margin-bottom:100px;
+        }
+
+        .base-cta-section .row{
+        border-radius: 20px;
+        }
+.base-cta-section img {
+  height: 100%;
+  object-fit: cover;
+filter: brightness(75%);
+}
+.base-cta-section .overlay {
+  background: rgba(0, 0, 0, 0.25);
+}
+.base-cta-section .btn-success {
+  border: none;
+}
+.base-cta-section .btn-success:hover {
+  background-color: #157347;
+}
+
+
+
+        footer {
+    background: white;
+            padding: 50px 0 20px;
+            font-size: 15px;
+
+        }
+
+.footer-logo {
+    font-weight: 800;
+    font-size: 1.4rem;
+    background: linear-gradient(90deg, #2563eb, #7c3aed); /* blue → purple gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    text-decoration: none;
+}
+
+        .footerDescription{
+        padding-top:5px;
+        max-width:95%;
+        font-size:20px;
+        }
+
+
+        footer .footer-heading {
+        font-size:17px;
+        font-weight: 500;
+        margin-bottom: 5px;
+        }
+
+        footer ul {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 8px;
+
+        }
+
+        footer ul li a, footer ul li p{
+        color: black;
+             font-size:1em;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+             footer ul li p{
+             margin:0px;
+        }
+
+
+
+        footer ul li a:hover {
+            color: blue;
+            text-decoration-line: none;
+        }
+
+        footer .border-top {
+            border-color: rgba(255,255,255,0.2) !important;
+        }
+
+
+    </style>
+</head>
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="/hjemmeside-pris/">Hjemmeside</a></li>
+                <li class="nav-item"><a class="nav-link" href="/seo/">SEO</a></li>
+                <li class="nav-item"><a class="nav-link" href="/google-ads/">Google Ads</a></li>
+                <li class="nav-item"><a class="nav-link" href="https://rankthis.dk/#kontakt">Kontakt</a></li>
+                <li class="nav-item"><a class="nav-link" href="/om-os/">Om os</a></li>
+                <li class="nav-item ms-2">
+                    <a class="btn btn-success d-flex align-items-center rounded-pill px-3 fw-semibold"
+                       href="tel:+4552729278">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="me-2"
+                             viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                  d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+                        </svg>
+                        +45 00 00 00 00
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<div class="calculator">
+    <h1>Google Ads overskudsberegner</h1>
+    <h2>Beregn dit Google Ads overskud</h2>
+
+    <form class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Månedligt budget</label>
+            <div class="input-group">
+                <input
+                        type="tel"
+                        class="form-control"
+                        id="budget"
+                        placeholder="5000"
+                        min="0">
+                <span class="input-group-text bg-light text-dark">kr</span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label"
+                   data-bs-toggle="tooltip"
+                   data-bs-placement="top"
+                   title="Læs afsnittet længere nede: Hvordan finder jeg gennemsnitlig pris pr. klik? ">
+                <a href="#find-cpc" class="info-link">Gennemsnitlig pris pr. klik</a>
+            </label>
+            <div class="input-group">
+                <input
+                        type="tel"
+                        class="form-control"
+                        id="cpc"
+                        placeholder="5"
+                        min="0">
+                <span class="input-group-text bg-light text-dark">kr</span>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <label
+                    class="form-label info-tooltip"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Ud af 100 klik på din annonce, hvor mange forventer du vil foretage et køb? 3% konverteringsrate betyder, at 3 ud af 100 klik på annoncen bliver til et køb/booket møde.">
+                Konverteringsrate (gennemsnitligt mellem 2-6%)
+            </label>
+            <div class="input-group">
+                <input
+                        type="tel"
+                        class="form-control"
+                        id="conversionRate"
+                        placeholder="4"
+                        min="0"
+                        max="100">
+                <span class="input-group-text bg-light text-dark">%</span>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <label
+                    class="form-label info-tooltip"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="Hvis dit mål er at få et møde i hus, skal du angive hvad en kunde i gennemsnit er værd. F.eks. hvis 1 ud af 5 møder giver en kunde til 10.000 kr., er hvert møde 2.000 kr værd.">
+                Hvad koster den varer/ydelse du sælger?
+            </label>
+            <div class="input-group">
+                <input
+                        type="tel"
+                        class="form-control"
+                        id="customerValue"
+                        placeholder="5000"
+                        min="0">
+                <span class="input-group-text bg-light text-dark">kr</span>
+            </div>
+        </div>
+
+
+    </form>
+
+    <div class="text-center" id="result">
+        <p class="fs-4">Resultat</p>
+        <p>Forventet omsætning: <strong>0 DKK</strong></p>
+        <p>
+            Forventet
+            <span
+                    class="info-tooltip"
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="top"
+                    title="ROI viser hvor meget du forventer at tjene i profit når dine udgifter er betalt, i forhold til hvad du bruger på annoncer. Bruger du 1.000 kr og tjener 2.000 kr i profit, er din ROI 100%.">
+    ROI
+  </span>: <strong>0%</strong>
+        </p>
+
+        <p>Forventet antal kunder: <strong>0</strong></p>
+
+    </div>
+</div>
+
+
+<script>
+    //tooltip, vigtig
+      document.addEventListener('DOMContentLoaded', function () {
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+  });
+
+
+
+
+const numericInputs = ['budget', 'cpc', 'conversionRate', 'customerValue'];
+
+
+numericInputs.forEach(id => {
+  const input = document.getElementById(id);
+
+  // Allow only numbers and decimal points while typing
+  input.addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9.]/g, '');
+  });
+});
+
+    //calculate roi
+function calculateROI() {
+  const budget = +document.getElementById('budget').value || 0;
+  const cpc = +document.getElementById('cpc').value || 0;
+  const conversionRate = (+document.getElementById('conversionRate').value || 0) / 100;
+  const customerValue = +document.getElementById('customerValue').value || 0;
+
+  if (cpc === 0 || budget === 0) {
+    document.getElementById('result').innerHTML = '<p>Indtast venligst værdier</p>';
+    return;
+  }
+
+// Tak til Mark for at teste beregningerne af i samarbejde med mig, Rehman
+  const clicks = budget / cpc;
+  const conversions = clicks * conversionRate;
+  const revenue = conversions * customerValue;
+  const roi = ((revenue - budget) / budget) * 100;
+
+  document.getElementById('result').innerHTML = `
+    <p class="fs-4">Resultat</h4>
+    <p>Forventet omsætning: <strong>${revenue.toFixed(0)} DKK</strong></p>
+    <p>Forventet antal kunder: <strong>${conversions.toFixed(0)}</strong></p>
+    <p>Forventet   <span
+    class="info-tooltip"
+    data-bs-toggle="tooltip"
+    data-bs-placement="top"
+    title="ROI viser hvor meget du forventer at tjene i profit når dine udgifter er betalt, i forhold til hvad du bruger på annoncer. Bruger du 1.000 kr og tjener 2.000 kr, er din ROI 100%.">
+    ROI</span>: <strong>${roi.toFixed(1)}%</strong></p>
+    <!-- <p><a href="/kontakt" class="btn btn-outline-primary mt-3">Få en gratis Google Ads vurdering</a></p> -->
+  `;
+}
+
+
+const inputs = document.querySelectorAll('#budget, #cpc, #conversionRate, #customerValue');
+
+
+inputs.forEach(input => {
+  input.addEventListener('input', calculateROI);
+});
+
+
+calculateROI();
+</script>
+
+
+<footer class="footer">
+    <div class="container py-5">
+        <div class="row text-center text-md-start align-items-start">
+
+
+            <div class="col-md-4 mb-4">
+                <a class="footer-logo d-block mb-2">RankThis</a>
+                <p class="footer-description">Vi hjælper danske virksomheder med at blive synlige online.</p>
+            </div>
+
+            <div class="col-md-3 mb-4">
+                <p class="footer-heading">Hurtige links</p>
+                <ul class="list-unstyled">
+                    <li><a href="/privatlivspolitik/">Privatlivspolitik</a></li>
+                    <li><a href="/hjemmeside-pris/">Hjemmeside pris</a></li>
+                    <li><a href="/seo/">SEO priser</a></li>
+                    <li><a href="https://rankthis.dk/#kontakt">Kontakt</a></li>
+                    <li><a href="/om-os/">Om os</a></li>
+                </ul>
+            </div>
+
+
+            <div class="col-md-3 mb-4">
+                <p class="footer-heading">Ressourcer</p>
+                <ul class="list-unstyled">
+                    <li><a href="/seo-tjek/">Gratis SEO-analyse værktøj</a></li>
+                    <li><a href="https://seorapport.dk/">Betalt SEO-rapport</a></li>
+                    <li><a href="/hjemmeside-prisberegner/">Hjemmeside prisberegner</a></li>
+                    <li><a href="https://rankthis.dk/hjemmeside/restaurant/">Hjemmeside til restaurant</a></li>
+                    <li><a href="/link-oversigt/">Link oversigt</a></li>
+
+                </ul>
+            </div>
+
+
+            <div class="col-md-2 mb-4">
+                <p class="footer-heading">Kontakt</p>
+                <ul class="list-unstyled mb-3">
+                    <li>
+                        <p class="fw-semibold">
+                            Åbningstider:<br>
+                            Man–Fredag 9-16<br>
+                        </p>
+                    </li>
+
+                    <li><a href="/cdn-cgi/l/email-protection#f199949bb183909f9a85999882df959a"><span
+                            class="__cf_email__"
+                            data-cfemail="3a525f507a485b54514e525349145e51">[email&#160;protected]</span></a></li>
+                    <li><p>Tlf: 52 72 92 78</p></li>
+                    <li><p>CVR: 41981628</p></li>
+                </ul>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/in/rehmana/" aria-label="LinkedIn" target="_blank"
+                       class="social-link"><i class="bi bi-linkedin"></i></a>
+                    <a href="https://www.facebook.com/rankthis.dk" aria-label="Facebook" target="_blank"
+                       class="social-link"><i class="bi bi-facebook"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="row">
+            <div class="col text-center small">
+                &copy; 2025 RankThis
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+</body>
+</html>
